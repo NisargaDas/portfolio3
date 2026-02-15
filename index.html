@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nisarga D | Portfolio</title>
+  <meta name="description" content="Nisarga D — Electronics and Communication Engineering student. Python, C basics, Full Stack learner, Android (Gen AI) intern." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a2e;
+      --text:#eaf0ff;
+      --muted:rgba(234,240,255,.72);
+      --line:rgba(234,240,255,.12);
+      --accent:#6aa7ff;
+      --shadow: 0 20px 60px rgba(0,0,0,.25);
+      --radius: 22px;
+    }
+
+    /* Light theme overrides */
+    [data-theme="light"]{
+      --bg:#f7f8fc;
+      --card:#ffffff;
+      --text:#101828;
+      --muted:rgba(16,24,40,.68);
+      --line:rgba(16,24,40,.10);
+      --accent:#2563eb;
+      --shadow: 0 18px 50px rgba(16,24,40,.10);
+    }
+
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(900px 700px at 15% 10%, rgba(106,167,255,.20), transparent 60%),
+                  radial-gradient(900px 700px at 85% 0%, rgba(129,140,248,.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+
+    a{color:inherit; text-decoration:none;}
+    a:hover{opacity:.92;}
+
+    .container{max-width:1100px; margin:0 auto; padding:20px;}
+
+    /* Top nav */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.22), transparent);
+      border-bottom:1px solid var(--line);
+    }
+
+    [data-theme="light"] .nav{
+      background: linear-gradient(to bottom, rgba(255,255,255,.85), rgba(255,255,255,.65));
+    }
+
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+
+    .dot{
+      width:14px; height:14px;
+      border-radius:999px;
+      background:var(--accent);
+      box-shadow: 0 0 0 6px rgba(106,167,255,.15);
+    }
+
+    .navlinks{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    .chip{
+      padding:9px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+      background: rgba(255,255,255,.02);
+      transition:.2s ease;
+    }
+    .chip:hover{transform: translateY(-1px); color:var(--text);}
+
+    .iconbtn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      border-radius:999px;
+      padding:9px 12px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.2s ease;
+      font-size:13px;
+    }
+    .iconbtn:hover{transform: translateY(-1px);}
+
+    /* Layout */
+    .hero{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:18px;
+    }
+
+    .card{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="light"] .card{background: rgba(255,255,255,.75);}
+
+    .p24{padding:24px;}
+
+    .h1{font-size:34px; margin:0 0 6px 0; letter-spacing:-.4px;}
+    .sub{margin:0; color:var(--muted);}
+
+    .pillrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
+    .pill{
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      font-size:12px;
+      color:var(--muted);
+      background: rgba(255,255,255,.02);
+    }
+
+    .btnrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:700;
+      transition:.2s ease;
+      font-size:14px;
+    }
+    .btn:hover{transform: translateY(-1px);}
+
+    .primary{
+      background: linear-gradient(135deg, rgba(106,167,255,.95), rgba(129,140,248,.85));
+      border-color: rgba(255,255,255,.12);
+      color: #071018;
+    }
+
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;}
+    .grid2{display:grid; grid-template-columns: repeat(2, 1fr); gap:14px;}
+
+    .mini h3{margin:0 0 6px 0; font-size:14px;}
+    .mini p{margin:0; color:var(--muted); font-size:13px;}
+
+    .section{margin-top:18px;}
+    .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:12px;}
+    .section-head h2{margin:0; font-size:18px; letter-spacing:-.2px;}
+    .section-head span{color:var(--muted); font-size:13px;}
+
+    .line{height:1px; background:var(--line); margin:14px 0;}
+
+    .box h3{margin:0 0 8px 0; font-size:15px;}
+    .muted{color:var(--muted);}
+
+    ul{margin:10px 0 0 18px; color:var(--muted);}
+    li{margin:6px 0;}
+
+    /* Contact form */
+    label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px;}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{resize:vertical; min-height:120px;}
+
+    /* Footer */
+    footer{margin:18px 0 6px 0; text-align:center; color:var(--muted); font-size:13px;}
+
+    /* Responsive */
+    @media (max-width: 940px){
+      .hero{grid-template-columns:1fr;}
+      .grid3{grid-template-columns:1fr;}
+      .grid2{grid-template-columns:1fr;}
+      .h1{font-size:30px;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <span class="dot"></span>
+          <span>Nisarga D</span>
+        </div>
+
+        <div class="navlinks">
+          <a class="chip" href="#projects">Projects</a>
+          <a class="chip" href="#skills">Skills</a>
+          <a class="chip" href="#coding">Coding</a>
+          <a class="chip" href="#contact">Contact</a>
+          <button id="themeBtn" class="iconbtn" type="button">🌙 Dark</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card p24">
+        <h1 class="h1">Electronics & Communication Engineering Student</h1>
+        <p class="sub">Python (OOP) • C Basics • Full Stack Learner • Android (Gen AI) Intern</p>
+
+        <div class="pillrow">
+          <span class="pill">CGPA: 8.54</span>
+          <span class="pill">Honors Distinction</span>
+          <span class="pill">ATME College of Engineering, Mysuru</span>
+        </div>
+
+        <div class="btnrow">
+          <a class="btn primary" href="#contact">Message Me</a>
+          <a class="btn" id="btnLinkedIn" href="https://www.linkedin.com/in/nisarga-d-0280752a1" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn" id="btnGitHub" href="https://github.com/NisargaDas" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+
+        <div class="line"></div>
+
+        <p class="muted" style="margin:0;">
+          I’m an ECE student passionate about software development and real-world problem solving. I have worked on a women safety project using real-time video analysis, built a weather ETL pipeline, and I’m currently learning full stack development and Android app development using Gen AI.
+        </p>
+      </div>
+
+      <div class="card p24">
+        <div class="grid3" style="grid-template-columns:1fr;">
+          <div class="mini">
+            <h3>Currently</h3>
+            <p>Learning Full Stack Development & Android (Gen AI)</p>
+          </div>
+          <div class="mini">
+            <h3>Open To</h3>
+            <p>Fresher Roles • Internships • Entry-Level Opportunities</p>
+          </div>
+          <div class="mini">
+            <h3>Languages</h3>
+            <p>Kannada • English</p>
+          </div>
+          <div class="mini">
+            <h3>Location</h3>
+            <p>Kollegal, Chamarajanagar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <div class="section-head">
+        <h2>Education</h2>
+        <span>Academic Background</span>
+      </div>
+
+      <div class="grid3">
+        <div class="card p24 box">
+          <h3>B.E – Electronics & Communication Engineering</h3>
+          <p class="muted">ATME College of Engineering, Mysuru</p>
+          <ul>
+            <li>2022 – 2026</li>
+            <li>CGPA: 8.54</li>
+            <li>Honors Distinction</li>
+          </ul>
+        </div>
+
+        <div class="card p24 box">
+          <h3>Pre-University (PUC) – PCMB</h3>
+          <p class="muted">Sri Vasavi Composite PU College, Kollegal</p>
+          <ul>
+            <li>2020 – 2022</li>
+            <li>78.83%</li>
+          </ul>
+        </div>
+
+        <div class="card p24 box">
+          <h3>SSLC</h3>
+          <p class="muted">Bhavan’s Geetha Vidhyalaya High School, Kollegal</p>
+          <ul>
+            <li>2019 – 2020</li>
+            <li>79.36%</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERNSHIP -->
+    <section class="section" id="internship">
+      <div class="section-head">
+        <h2>Internship</h2>
+        <span>Current</span>
+      </div>
+
+      <div class="card p24 box">
+        <h3>Android App Development using Gen AI — MindMatrix</h3>
+        <p class="muted">Feb 2026 – Present</p>
+        <ul>
+          <li>Learning Android app development with Gen AI concepts.</li>
+          <li>Working on real-time development, problem solving, and implementation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <span>Hands-on Learning</span>
+      </div>
+
+      <div class="grid3">
+        <div class="card p24 box">
+          <h3>ML-based Women Protection System (Real-time Video Analysis)</h3>
+          <p class="muted">Mar 2025 – Dec 2025</p>
+          <ul>
+            <li>Built gender classification logic for real-time safety applications.</li>
+            <li>Focused on ethical AI approach and improving decision accuracy.</li>
+          </ul>
+        </div>
+
+        <div class="card p24 box">
+          <h3>ETL Pipeline for Weather Data</h3>
+          <p class="muted">Feb 2025</p>
+          <ul>
+            <li>Ingested, cleaned, and structured weather data for analysis.</li>
+            <li>Prepared datasets for forecasting and anomaly detection.</li>
+          </ul>
+        </div>
+
+        <div class="card p24 box">
+          <h3>StayEase — Hostel & PG Booking (Learning Project)</h3>
+          <p class="muted">2025 – Present</p>
+          <ul>
+            <li>Learning full stack development using HTML, CSS, and JavaScript.</li>
+            <li>Built a base layout and working on login/register modules.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <span>Current Skill Level</span>
+      </div>
+
+      <div class="grid2">
+        <div class="card p24 box">
+          <h3>Technical</h3>
+          <ul>
+            <li>Python (up to OOP)</li>
+            <li>C Programming (Basics)</li>
+            <li>HTML, CSS, JavaScript (Basics)</li>
+            <li>SQL (Basics) + PostgreSQL (Basics)</li>
+            <li>GitHub (Create repositories, publish projects)</li>
+            <li>VS Code</li>
+          </ul>
+        </div>
+
+        <div class="card p24 box">
+          <h3>Soft Skills</h3>
+          <ul>
+            <li>Communication & Teamwork</li>
+            <li>Quick Learner & Adaptable</li>
+            <li>Problem Solving</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CODING PROFILES -->
+    <section class="section" id="coding">
+      <div class="section-head">
+        <h2>Coding Profiles</h2>
+        <span>Practice Platforms</span>
+      </div>
+
+      <div class="card p24 box">
+        <div class="pillrow" style="margin-top:0;">
+          <a class="pill" href="https://leetcode.com/u/Nisargadas/" target="_blank" rel="noreferrer">LeetCode</a>
+          <a class="pill" href="https://www.hackerrank.com/profile/Nisargadas4" target="_blank" rel="noreferrer">HackerRank</a>
+          <a class="pill" href="https://www.geeksforgeeks.org/profile/nisargrf0f" target="_blank" rel="noreferrer">GeeksforGeeks</a>
+          <a class="pill" href="https://pathfinder.w3schools.com/my-progress" target="_blank" rel="noreferrer">W3Schools</a>
+          <a class="pill" href="https://github.com/NisargaDas" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="pill" href="https://www.linkedin.com/in/nisarga-d-0280752a1" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+
+        <p class="muted" style="margin:12px 0 0 0; font-size:13px;">Click any button to open my profile.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <span>Message via WhatsApp (number hidden)</span>
+      </div>
+
+      <div class="grid2">
+        <div class="card p24 box">
+          <h3 style="margin-top:0;">Send me a message</h3>
+          <p class="muted" style="margin-top:0;">Your message will open in WhatsApp. My phone number will not be displayed on this website.</p>
+
+          <form id="waForm" autocomplete="off">
+            <label for="name">Your Name</label>
+            <input id="name" type="text" placeholder="Enter your name" required />
+
+            <div style="height:10px;"></div>
+
+            <label for="msg">Message</label>
+            <textarea id="msg" placeholder="Write your message..." required></textarea>
+
+            <div style="height:12px;"></div>
+
+            <button class="btn primary" type="submit" style="width:100%;">Send via WhatsApp</button>
+          </form>
+
+          <div class="line"></div>
+
+          <p style="margin:0 0 6px 0;"><b>Email:</b> <a href="mailto:nisargadas4@gmail.com">nisargadas4@gmail.com</a></p>
+          <p style="margin:0 0 6px 0;"><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/nisarga-d-0280752a1" target="_blank" rel="noreferrer">nisarga-d-0280752a1</a></p>
+          <p style="margin:0;"><b>GitHub:</b> <a href="https://github.com/NisargaDas" target="_blank" rel="noreferrer">github.com/NisargaDas</a></p>
+        </div>
+
+        <div class="card p24 box">
+          <h3 style="margin-top:0;">About Me</h3>
+          <p class="muted">I’m an ECE student building my software skills through projects, coding practice, and internship learning. I’m looking for opportunities where I can grow and contribute.</p>
+
+          <div class="line"></div>
+
+          <h3 style="margin-top:0;">Hobbies</h3>
+          <p class="muted">Reading • Drawing • Songs & Podcasts</p>
+
+          <div class="line"></div>
+
+          <p class="muted">© <span id="year"></span> Nisarga D</p>
+        </div>
+      </div>
+
+      <footer>
+        Built with ❤️ by Nisarga D
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme: default = dark, remember choice
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+
+    function setTheme(mode){
+      root.setAttribute('data-theme', mode);
+      localStorage.setItem('theme', mode);
+      themeBtn.textContent = mode === 'light' ? '☀️ Light' : '🌙 Dark';
+    }
+
+    const saved = localStorage.getItem('theme');
+    if(saved === 'light' || saved === 'dark'){
+      setTheme(saved);
+    } else {
+      setTheme('dark');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || 'dark';
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // WhatsApp message form (number hidden on page)
+    const WHATSAPP_NUMBER = '917019641441';
+    const waForm = document.getElementById('waForm');
+
+    waForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+
+      if(!name || !msg) return;
+
+      const text = `Hello Nisarga,
+
+My Name: ${name}
+
+Message: ${msg}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+
+      // Optional: clear fields after open
+      waForm.reset();
+    });
+  </script>
+</body>
+</html>
